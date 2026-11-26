@@ -22,4 +22,16 @@
     <string name="about">关于</string>
     <string name="language">语言</string>
     <string name="follow_system">跟随系统</string>
+    <string name="status">状态</string>
+    <string name="status_service">服务</string>
+    <string name="status_permission">权限</string>
+    <string name="assistant_service">助理服务</string>
+    <string name="assistant_not_chosen">未设置默认助理，请在系统设置中选择Google</string>
+    <string name="assistant_service_unset">系统没有配置该服务，圈定即搜无法启动</string>
+    <string name="assistant_service_set">已连接：%1$s</string>
+    <string name="fix">修复</string>
+    <string name="fix_permission">修复所需权限</string>
+    <string name="fix_permission_granted">已授予。系统丢失该服务时，应用会自行配置</string>
+    <string name="fix_permission_missing">未授予。请在电脑上执行：\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS\n如果命令被拒绝（ColorOS），请将同一个APK再覆盖安装一次：\nadb install -r -g MiCTS.apk</string>
+    <string name="assistant_service_unset_toast">助理服务未配置。长按应用图标 → 设置 查看详情</string>
 </resources>

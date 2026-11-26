@@ -35,4 +35,16 @@
     <string name="spanish" translatable="false">Español</string>
     <string name="turkish" translatable="false">Türkçe</string>
     <string name="vietnamese" translatable="false">Việt Nam</string>
+    <string name="status">Status</string>
+    <string name="status_service">Service</string>
+    <string name="status_permission">Permission</string>
+    <string name="assistant_service">Assistant service</string>
+    <string name="assistant_not_chosen">No default assistant. Choose Google in system settings</string>
+    <string name="assistant_service_unset">Not set up by the system, Circle to Search cannot start</string>
+    <string name="assistant_service_set">Connected: %1$s</string>
+    <string name="fix">Fix</string>
+    <string name="fix_permission">Permission to fix it</string>
+    <string name="fix_permission_granted">Granted. The app sets the service up itself when the system drops it</string>
+    <string name="fix_permission_missing">Not granted. Run on a computer:\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS\nIf that is rejected (ColorOS), install the same APK once more over the app:\nadb install -r -g MiCTS.apk</string>
+    <string name="assistant_service_unset_toast">Assistant service is not set up. Long-press the app icon → Settings for details</string>
 </resources>

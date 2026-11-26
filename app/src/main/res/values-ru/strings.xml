@@ -22,4 +22,16 @@
     <string name="about">О приложении</string>
     <string name="language">Язык</string>
     <string name="follow_system">Как в системе</string>
+    <string name="status">Статус</string>
+    <string name="status_service">Сервис</string>
+    <string name="status_permission">Разрешение</string>
+    <string name="assistant_service">Сервис ассистента</string>
+    <string name="assistant_not_chosen">Ассистент по умолчанию не выбран. Выберите Google в настройках системы</string>
+    <string name="assistant_service_unset">Система его не настроила, Circle to Search не запустится</string>
+    <string name="assistant_service_set">Подключён: %1$s</string>
+    <string name="fix">Исправить</string>
+    <string name="fix_permission">Разрешение на исправление</string>
+    <string name="fix_permission_granted">Выдано. Приложение само настроит сервис, если система его сбросит</string>
+    <string name="fix_permission_missing">Не выдано. Выполните на компьютере:\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS\nЕсли команда отклонена (ColorOS), установите этот же APK ещё раз поверх приложения:\nadb install -r -g MiCTS.apk</string>
+    <string name="assistant_service_unset_toast">Сервис ассистента не настроен. Подробности: зажмите значок приложения → Настройки</string>
 </resources>

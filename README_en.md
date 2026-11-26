@@ -35,6 +35,7 @@ Trigger Circle to Search on any Android 9–16 device
 - Long press the Quick Settings panel tile to enter
 
 ### App Settings
+- Status: Whether the system has set up the assistant service and whether MiCTS may set it up itself. Tap "i" for details. A "Fix" button shows up when the service is missing and the permission is granted
 - Default trigger delay: The delay when triggering by launching MiCTS
 - Tile trigger delay: The delay when triggering by the Quick Settings panel tile
 
@@ -63,6 +64,22 @@ Need to activate the module in LSPosed
 ### Prompt "Trigger failed!"
 
 Most likely because Google is not set as the default assistant, check it
+
+### Prompt "Assistant service is not set up"
+
+Google is the default assistant, but the system did not connect its service, as happens on ColorOS CN after a reboot. MiCTS can bring the service back itself once it gets a permission over adb:
+
+```
+adb shell pm grant com.parallelc.micts android.permission.WRITE_SECURE_SETTINGS
+```
+
+ColorOS CN rejects this command. There, run this command twice in a row; on a first install `-g` does not grant this permission, only on an update:
+
+```
+adb install -r -g MiCTS.apk
+```
+
+The "Status" line in the MiCTS settings shows the current state
 
 ### Google assistant appears instead of Circle to Search
 

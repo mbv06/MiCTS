@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.lifecycleScope
+import com.parallelc.micts.AssistantService
 import com.parallelc.micts.BuildConfig
 import com.parallelc.micts.R
 import com.parallelc.micts.config.AppConfig.CONFIG_NAME
@@ -77,8 +78,21 @@ class MainActivity : ComponentActivity() {
         if (delayMs > 0) {
             delay(delayMs)
         }
-        if (!triggerCircleToSearch(1, this, vibrate)) {
-            Toast.makeText(this, getString(R.string.trigger_failed), Toast.LENGTH_SHORT).show()
+        var result = triggerCircleToSearch(1, this, vibrate)
+        if (!result && AssistantService.ensure(this)) {
+            // Give the system a moment to pick up the new setting and bind the assistant
+            for (attempt in 1..10) {
+                delay(200)
+                result = triggerCircleToSearch(1, this, vibrate)
+                if (result) break
+            }
+        }
+        if (!result) {
+            if (AssistantService.status(this).isUnset) {
+                Toast.makeText(this, getString(R.string.assistant_service_unset_toast), Toast.LENGTH_LONG).show()
+            } else {
+                Toast.makeText(this, getString(R.string.trigger_failed), Toast.LENGTH_SHORT).show()
+            }
         }
         finish()
     }

@@ -213,6 +213,8 @@ fun SettingsPage(
         val xposedService by viewModel.xposedService.collectAsState()
         val xposedConfig by viewModel.xposedConfig.collectAsState()
 
+        AssistantServiceStatus()
+
         ListItem(
             headlineContent = {
                 Text(

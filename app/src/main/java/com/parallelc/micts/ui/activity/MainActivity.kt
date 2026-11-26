@@ -24,9 +24,11 @@ import com.parallelc.micts.config.AppConfig.KEY_DEFAULT_DELAY
 import com.parallelc.micts.config.AppConfig.KEY_TILE_DELAY
 import com.parallelc.micts.config.AppConfig.KEY_VIBRATE
 import com.parallelc.micts.module
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 
 const val LOG_TAG = BuildConfig.APP_NAME
@@ -74,7 +76,18 @@ fun triggerCircleToSearch(entryPoint: Int, context: Context?, vibrate: Boolean):
 }
 
 class MainActivity : ComponentActivity() {
-    suspend fun delayAndTrigger(delayMs: Long, vibrate: Boolean) {
+    private val windowFocused = CompletableDeferred<Unit>()
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) windowFocused.complete(Unit)
+    }
+
+    suspend fun delayAndTrigger(delayMs: Long, vibrate: Boolean, fromTile: Boolean = false) {
+        if (fromTile) {
+            // The tile collapses the shade while launching us; focus moves to our window once it has closed
+            withTimeoutOrNull(2000) { windowFocused.await() }
+        }
         if (delayMs > 0) {
             delay(delayMs)
         }
@@ -104,13 +117,15 @@ class MainActivity : ComponentActivity() {
             window.isNavigationBarContrastEnforced = false
         }
         val prefs = getSharedPreferences(CONFIG_NAME, MODE_PRIVATE)
-        val key = if (intent.getBooleanExtra("from_tile", false)) KEY_TILE_DELAY else KEY_DEFAULT_DELAY
+        val fromTile = intent.getBooleanExtra("from_tile", false)
+        val key = if (fromTile) KEY_TILE_DELAY else KEY_DEFAULT_DELAY
         val delayMs = prefs.getLong(key, DEFAULT_CONFIG[key] as Long)
         val vibrate = prefs.getBoolean(KEY_VIBRATE, DEFAULT_CONFIG[KEY_VIBRATE] as Boolean)
 
-        if (prefs.getBoolean(KEY_ASYNC_TRIGGER, DEFAULT_CONFIG[KEY_ASYNC_TRIGGER] as Boolean)) {
+        // Waiting for the shade to close needs a free main thread
+        if (fromTile || prefs.getBoolean(KEY_ASYNC_TRIGGER, DEFAULT_CONFIG[KEY_ASYNC_TRIGGER] as Boolean)) {
             lifecycleScope.launch {
-                delayAndTrigger(delayMs, vibrate)
+                delayAndTrigger(delayMs, vibrate, fromTile)
             }
         } else {
             runBlocking {

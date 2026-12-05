@@ -79,6 +79,8 @@ ColorOS国行版会拒绝这条命令。此时请将以下命令连续执行两�
 adb install -r -g MiCTS.apk
 ```
 
+将MiCTS更新到新版本时，ColorOS国行版会使该权限失效，因此请同样使用 `adb install -r -g MiCTS.apk` 安装更新（应用已安装，执行一次即可）
+
 可以在MiCTS设置的“状态”一栏查看当前情况
 
 ### 触发出来是Google助理，不是圈定即搜

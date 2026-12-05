@@ -79,6 +79,8 @@ ColorOS CN rejects this command. There, run this command twice in a row; on a fi
 adb install -r -g MiCTS.apk
 ```
 
+ColorOS CN drops this permission when MiCTS is updated to a new version, so install updates with the same `adb install -r -g MiCTS.apk` (once, since the app is already installed)
+
 The "Status" line in the MiCTS settings shows the current state
 
 ### Google assistant appears instead of Circle to Search

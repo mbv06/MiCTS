@@ -143,6 +143,8 @@ adb shell pm grant com.parallelc.micts android.permission.WRITE_SECURE_SETTINGS
 adb install -r -g MiCTS.apk
 ```
 
+При обновлении MiCTS до новой версии ColorOS CN сбрасывает это разрешение, поэтому ставьте обновления той же командой `adb install -r -g MiCTS.apk` (один раз, приложение уже установлено)
+
 Состояние видно в настройках MiCTS в строке «Статус»
 
 

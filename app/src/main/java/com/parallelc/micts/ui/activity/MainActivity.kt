@@ -25,6 +25,7 @@ import com.parallelc.micts.config.AppConfig.KEY_TILE_DELAY
 import com.parallelc.micts.config.AppConfig.KEY_VIBRATE
 import com.parallelc.micts.module
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -75,6 +76,29 @@ fun triggerCircleToSearch(entryPoint: Int, context: Context?, vibrate: Boolean):
     return result
 }
 
+// Outlives MainActivity, for triggers that run after it has finished
+private val processScope = MainScope()
+
+/** Triggers Circle to Search, sets up the assistant service if needed and says why it failed. */
+private suspend fun triggerOrReport(context: Context, vibrate: Boolean) {
+    var result = triggerCircleToSearch(1, context, vibrate)
+    if (!result && AssistantService.ensure(context)) {
+        // Give the system a moment to pick up the new setting and bind the assistant
+        for (attempt in 1..10) {
+            delay(200)
+            result = triggerCircleToSearch(1, context, vibrate)
+            if (result) break
+        }
+    }
+    if (!result) {
+        if (AssistantService.status(context).isUnset) {
+            Toast.makeText(context, context.getString(R.string.assistant_service_unset_toast), Toast.LENGTH_LONG).show()
+        } else {
+            Toast.makeText(context, context.getString(R.string.trigger_failed), Toast.LENGTH_SHORT).show()
+        }
+    }
+}
+
 class MainActivity : ComponentActivity() {
     private val windowFocused = CompletableDeferred<Unit>()
 
@@ -91,22 +115,7 @@ class MainActivity : ComponentActivity() {
         if (delayMs > 0) {
             delay(delayMs)
         }
-        var result = triggerCircleToSearch(1, this, vibrate)
-        if (!result && AssistantService.ensure(this)) {
-            // Give the system a moment to pick up the new setting and bind the assistant
-            for (attempt in 1..10) {
-                delay(200)
-                result = triggerCircleToSearch(1, this, vibrate)
-                if (result) break
-            }
-        }
-        if (!result) {
-            if (AssistantService.status(this).isUnset) {
-                Toast.makeText(this, getString(R.string.assistant_service_unset_toast), Toast.LENGTH_LONG).show()
-            } else {
-                Toast.makeText(this, getString(R.string.trigger_failed), Toast.LENGTH_SHORT).show()
-            }
-        }
+        triggerOrReport(this, vibrate)
         finish()
     }
 
@@ -121,6 +130,18 @@ class MainActivity : ComponentActivity() {
         val key = if (fromTile) KEY_TILE_DELAY else KEY_DEFAULT_DELAY
         val delayMs = prefs.getLong(key, DEFAULT_CONFIG[key] as Long)
         val vibrate = prefs.getBoolean(KEY_VIBRATE, DEFAULT_CONFIG[KEY_VIBRATE] as Boolean)
+
+        if (!fromTile && delayMs > 0) {
+            // A launcher keeps its app opening animation (black on ColorOS) behind us until we finish,
+            // so leave at once and trigger from the process when the delay is over
+            val app = applicationContext
+            processScope.launch {
+                delay(delayMs)
+                triggerOrReport(app, vibrate)
+            }
+            finish()
+            return
+        }
 
         // Waiting for the shade to close needs a free main thread
         if (fromTile || prefs.getBoolean(KEY_ASYNC_TRIGGER, DEFAULT_CONFIG[KEY_ASYNC_TRIGGER] as Boolean)) {

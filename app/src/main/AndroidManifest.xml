@@ -20,7 +20,8 @@
             android:name=".ui.activity.SettingsActivity"
             android:exported="true"
             android:label="@string/title_activity_settings"
-            android:noHistory="true" >
+            android:taskAffinity="${applicationId}.settings"
+            android:excludeFromRecents="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

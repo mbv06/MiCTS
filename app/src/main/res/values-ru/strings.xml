@@ -25,6 +25,16 @@
     <string name="status">Статус</string>
     <string name="status_service">Сервис</string>
     <string name="status_permission">Разрешение</string>
+    <string name="status_screen">Экран</string>
+    <string name="screen_access">Доступ к экрану</string>
+    <string name="screen_access_on">Включён. Ассистент может использовать содержимое экрана</string>
+    <string name="screen_access_off">Выключен. Ассистент не видит экран, поэтому Google отказывает в Circle to Search. Включите доступ к данным экрана в настройках ассистента</string>
+    <string name="open_assistant_settings">Настройки ассистента</string>
+    <string name="assistant_not_google">Выбран другой ассистент. Для Circle to Search нужен Google</string>
+    <string name="toast_choose_google">Выберите Google ассистентом по умолчанию</string>
+    <string name="toast_choose_assistant">Выберите ассистента по умолчанию</string>
+    <string name="toast_enable_screen_access">Включите для ассистента доступ к данным экрана</string>
+    <string name="toast_need_permission">Сервис ассистента не настроен, а разрешения WRITE_SECURE_SETTINGS нет. Подробности по кнопке «i»</string>
     <string name="assistant_service">Сервис ассистента</string>
     <string name="assistant_not_chosen">Ассистент по умолчанию не выбран. Выберите Google в настройках системы</string>
     <string name="assistant_service_unset">Система его не настроила, Circle to Search не запустится</string>

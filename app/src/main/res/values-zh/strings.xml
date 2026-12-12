@@ -25,6 +25,16 @@
     <string name="status">状态</string>
     <string name="status_service">服务</string>
     <string name="status_permission">权限</string>
+    <string name="status_screen">屏幕</string>
+    <string name="screen_access">屏幕访问</string>
+    <string name="screen_access_on">已开启。助理可以使用屏幕内容</string>
+    <string name="screen_access_off">已关闭。助理无法读取屏幕，Google 会拒绝圈定即搜。请在助理设置中开启屏幕内容访问</string>
+    <string name="open_assistant_settings">助理设置</string>
+    <string name="assistant_not_google">当前选择的是其他助理，圈定即搜需要Google</string>
+    <string name="toast_choose_google">请将Google设为默认助理</string>
+    <string name="toast_choose_assistant">请选择默认助理</string>
+    <string name="toast_enable_screen_access">请为助理开启屏幕内容访问</string>
+    <string name="toast_need_permission">助理服务未配置，且缺少WRITE_SECURE_SETTINGS权限。点击“i”查看详情</string>
     <string name="assistant_service">助理服务</string>
     <string name="assistant_not_chosen">未设置默认助理，请在系统设置中选择Google</string>
     <string name="assistant_service_unset">系统没有配置该服务，圈定即搜无法启动</string>

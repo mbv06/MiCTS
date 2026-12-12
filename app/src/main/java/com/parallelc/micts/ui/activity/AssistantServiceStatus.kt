@@ -1,7 +1,12 @@
 package com.parallelc.micts.ui.activity
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -33,9 +39,13 @@ import com.parallelc.micts.AssistantService
 import com.parallelc.micts.R
 
 /** One line saying whether the assistant's service is set up and whether MiCTS may fix it; details behind "i". */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AssistantServiceStatus() {
     val context = LocalContext.current
+    // System screens open from the activity itself, so Back comes back here. LocalContext is a
+    // locale-overriding context here, so take the activity from the view that hosts the screen
+    val activity = LocalView.current.context.findActivity()
     var status by remember { mutableStateOf(AssistantService.status(context)) }
     var showInfo by remember { mutableStateOf(false) }
     // The permission and the setting change outside the app, so re-read them on every return
@@ -47,16 +57,17 @@ fun AssistantServiceStatus() {
     ListItem(
         headlineContent = { Text(stringResource(R.string.status)) },
         supportingContent = {
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                StatusMark(status.service != null, stringResource(R.string.status_service))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                StatusMark(status.serviceOk, stringResource(R.string.status_service))
                 StatusMark(status.canFix, stringResource(R.string.status_permission))
+                StatusMark(status.screenOk, stringResource(R.string.status_screen))
             }
         },
         trailingContent = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (status.isUnset && status.canFix) {
+                if (!status.isReady && activity != null) {
                     TextButton(onClick = {
-                        AssistantService.ensure(context)
+                        AssistantService.guide(activity, status)
                         status = AssistantService.status(context)
                     }) {
                         Text(stringResource(R.string.fix))
@@ -76,6 +87,14 @@ fun AssistantServiceStatus() {
             confirmButton = {
                 TextButton(onClick = { showInfo = false }) { Text(stringResource(android.R.string.ok)) }
             },
+            dismissButton = {
+                if (activity != null) {
+                    TextButton(onClick = {
+                        showInfo = false
+                        AssistantService.openSettings(activity)
+                    }) { Text(stringResource(R.string.open_assistant_settings)) }
+                }
+            },
             title = { Text(stringResource(R.string.status)) },
             text = {
                 SelectionContainer {
@@ -84,6 +103,7 @@ fun AssistantServiceStatus() {
                             stringResource(R.string.assistant_service),
                             when {
                                 status.assistant == null -> stringResource(R.string.assistant_not_chosen)
+                                !status.assistantOk -> stringResource(R.string.assistant_not_google)
                                 service == null -> stringResource(R.string.assistant_service_unset)
                                 else -> stringResource(R.string.assistant_service_set, service.className.substringAfterLast('.'))
                             }
@@ -93,11 +113,21 @@ fun AssistantServiceStatus() {
                             if (status.canFix) stringResource(R.string.fix_permission_granted)
                             else stringResource(R.string.fix_permission_missing, context.packageName)
                         )
+                        InfoSection(
+                            stringResource(R.string.screen_access),
+                            stringResource(if (status.screenAccess) R.string.screen_access_on else R.string.screen_access_off)
+                        )
                     }
                 }
             }
         )
     }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }
 
 @Composable

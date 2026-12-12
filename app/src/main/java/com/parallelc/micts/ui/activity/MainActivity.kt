@@ -131,6 +131,15 @@ class MainActivity : ComponentActivity() {
         val delayMs = prefs.getLong(key, DEFAULT_CONFIG[key] as Long)
         val vibrate = prefs.getBoolean(KEY_VIBRATE, DEFAULT_CONFIG[KEY_VIBRATE] as Boolean)
 
+        // Someone who has not set things up yet is taken to the right settings instead of getting
+        // a failure; an unset service that MiCTS can set itself is handled by the trigger below
+        val status = AssistantService.status(this)
+        if (!status.assistantOk || !status.screenOk || (status.isUnset && !status.canFix)) {
+            AssistantService.guide(this, status, withAppSettings = true)
+            finish()
+            return
+        }
+
         if (!fromTile && delayMs > 0) {
             // A launcher keeps its app opening animation (black on ColorOS) behind us until we finish,
             // so leave at once and trigger from the process when the delay is over

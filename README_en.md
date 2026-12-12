@@ -35,7 +35,7 @@ Trigger Circle to Search on any Android 9–16 device
 - Long press the Quick Settings panel tile to enter
 
 ### App Settings
-- Status: Whether the system has set up the assistant service and whether MiCTS may set it up itself. Tap "i" for details. A "Fix" button shows up when the service is missing and the permission is granted
+- Status: Whether the system has set up the assistant service, whether MiCTS may set it up itself, and whether the assistant may access the screen (without it Google refuses Circle to Search). Tap "i" for details; its "Assistant settings" button opens the assistant choice and screen access. A "Fix" button shows up when the service is missing and the permission is granted
 - Default trigger delay: The delay when triggering by launching MiCTS
 - Tile trigger delay: The delay when triggering by the Quick Settings panel tile. It is counted from the moment the shade has closed, so 0 ms is usually enough
 

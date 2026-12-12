@@ -38,6 +38,16 @@
     <string name="status">Status</string>
     <string name="status_service">Service</string>
     <string name="status_permission">Permission</string>
+    <string name="status_screen">Screen</string>
+    <string name="screen_access">Screen access</string>
+    <string name="screen_access_on">On. The assistant may use the screen content</string>
+    <string name="screen_access_off">Off. The assistant cannot see the screen, so Google refuses Circle to Search. Turn on screen content access in the assistant settings</string>
+    <string name="open_assistant_settings">Assistant settings</string>
+    <string name="assistant_not_google">Another assistant is chosen. Circle to Search needs Google</string>
+    <string name="toast_choose_google">Choose Google as the default assistant</string>
+    <string name="toast_choose_assistant">Choose a default assistant</string>
+    <string name="toast_enable_screen_access">Turn on screen content access for the assistant</string>
+    <string name="toast_need_permission">The assistant service is not set up and WRITE_SECURE_SETTINGS is missing. Tap \"i\" for details</string>
     <string name="assistant_service">Assistant service</string>
     <string name="assistant_not_chosen">No default assistant. Choose Google in system settings</string>
     <string name="assistant_service_unset">Not set up by the system, Circle to Search cannot start</string>

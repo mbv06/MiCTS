@@ -79,8 +79,26 @@ fun triggerCircleToSearch(entryPoint: Int, context: Context?, vibrate: Boolean):
 // Outlives MainActivity, for triggers that run after it has finished
 private val processScope = MainScope()
 
+/**
+ * Google can leave its previous session marked as shown after Circle to Search has closed, and
+ * then ignores every new call into it. Hiding it first lets the next call open a fresh one.
+ * @return true if there was a session to hide
+ */
+@SuppressLint("PrivateApi")
+private fun hideLeftoverSession(): Boolean = runCatching {
+    val iVimsClass = Class.forName("com.android.internal.app.IVoiceInteractionManagerService")
+    val vis = Class.forName("android.os.ServiceManager").getMethod("getService", String::class.java).invoke(null, "voiceinteraction")
+    val vims = Class.forName("com.android.internal.app.IVoiceInteractionManagerService\$Stub").getMethod("asInterface", IBinder::class.java).invoke(null, vis)
+    HiddenApiBypass.invoke(iVimsClass, vims, "hideSessionFromSession", null) as Boolean
+}.onFailure { e ->
+    Log.w(LOG_TAG, "could not hide the assistant session", e)
+}.getOrDefault(false)
+
 /** Triggers Circle to Search, sets up the assistant service if needed and says why it failed. */
 private suspend fun triggerOrReport(context: Context, vibrate: Boolean) {
+    // No pause after the hide: it reaches the assistant before the show over the same binder,
+    // and any wait here would let a launcher's opening animation into the screenshot
+    if (hideLeftoverSession()) Log.i(LOG_TAG, "hid a leftover assistant session")
     var result = triggerCircleToSearch(1, context, vibrate)
     if (!result && AssistantService.ensure(context)) {
         // Give the system a moment to pick up the new setting and bind the assistant

@@ -44,4 +44,21 @@
     <string name="fix_permission_granted">已授予。系统丢失该服务时，应用会自行配置</string>
     <string name="fix_permission_missing">未授予。请在电脑上执行：\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS\n如果命令被拒绝（ColorOS），请将同一个APK再覆盖安装一次：\nadb install -r -g MiCTS.apk</string>
     <string name="assistant_service_unset_toast">助理服务未配置。长按应用图标 → 设置 查看详情</string>
+    <string name="home_hold">长按触发圈定即搜</string>
+    <string name="status_auto_launch">自启动</string>
+    <string name="status_breeno_off">小布识屏已关闭</string>
+    <string name="auto_launch_unknown">MiCTS不在屏幕上时按一次主屏幕键，即可确认自启动</string>
+    <string name="toast_enable_home_hold">已下载的应用 → “长按主屏幕键触发圈定即搜” → 开启</string>
+    <string name="toast_breeno_hold_off">长按主屏幕键将不再打开“小布识屏”</string>
+    <string name="toast_turn_off_breeno_hold">请关闭长按主屏幕键唤醒“小布识屏”</string>
+    <string name="home_hold_buttons_note">按键导航：长按主屏幕键直接打开圈定即搜，可稳定使用</string>
+    <string name="home_hold_gestures_note">手势导航（实验性，可能不稳定）：长按手势指示条会打开“小布识屏”，MiCTS会在几秒后将其替换为圈定即搜。仅在“小布识屏”能打开的地方有效，例如在桌面上无效。需要显示手势指示条并开启长按手势指示条唤醒“小布识屏”</string>
+    <string name="status_gesture_bar">手势指示条</string>
+    <string name="toast_show_gesture_bar">请关闭“隐藏手势指示条”</string>
+    <string name="status_breeno_handle">指示条唤醒小布识屏</string>
+    <string name="toast_breeno_handle_on">长按手势指示条将再次打开“小布识屏”，MiCTS会将其替换为圈定即搜</string>
+    <string name="toast_turn_on_breeno_handle">请开启长按手势指示条唤醒“小布识屏”</string>
+    <string name="toast_allow_auto_launch">应用 → 自启动 → 开启MiCTS，然后在MiCTS外按一次主屏幕键</string>
+    <string name="home_hold_service_label">长按主屏幕键触发圈定即搜</string>
+    <string name="home_hold_service_description">在MiCTS设置中开启后，长按主屏幕键即可触发圈定即搜。按键导航下可稳定使用，短按仍返回桌面。手势导航下为实验性功能，可能不稳定：MiCTS会在几秒后将长按手势指示条打开的“小布识屏”替换为圈定即搜，因此需要显示手势指示条并开启长按手势指示条唤醒“小布识屏”。该服务不读取屏幕上的任何内容。</string>
 </resources>

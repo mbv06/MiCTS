@@ -57,4 +57,21 @@
     <string name="fix_permission_granted">Granted. The app sets the service up itself when the system drops it</string>
     <string name="fix_permission_missing">Not granted. Run on a computer:\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS\nIf that is rejected (ColorOS), install the same APK once more over the app:\nadb install -r -g MiCTS.apk</string>
     <string name="assistant_service_unset_toast">Assistant service is not set up. Long-press the app icon → Settings for details</string>
+    <string name="home_hold">Circle to Search on hold</string>
+    <string name="status_auto_launch">Auto-launch</string>
+    <string name="status_breeno_off">Breeno Touch off</string>
+    <string name="auto_launch_unknown">Auto-launch is confirmed by any Home press while MiCTS is not on screen</string>
+    <string name="toast_enable_home_hold">Downloaded apps → \"Hold Home for Circle to Search\" → turn it on</string>
+    <string name="toast_breeno_hold_off">Holding Home no longer opens Breeno Touch</string>
+    <string name="toast_turn_off_breeno_hold">Turn off holding the Home button to use Breeno Touch</string>
+    <string name="home_hold_buttons_note">Button navigation: holding Home opens Circle to Search right away, works reliably</string>
+    <string name="home_hold_gestures_note">Gesture navigation, experimental and may be unreliable: holding the gesture guide bar opens Breeno Touch, which MiCTS swaps for Circle to Search a few seconds later. Works only where Breeno Touch opens, so not on the home screen, for example. Needs the guide bar shown and Breeno Touch on it</string>
+    <string name="status_gesture_bar">Guide bar</string>
+    <string name="toast_show_gesture_bar">Turn off \"Hide gesture guide bar\"</string>
+    <string name="status_breeno_handle">Breeno Touch on bar</string>
+    <string name="toast_breeno_handle_on">Holding the guide bar opens Breeno Touch again, MiCTS swaps it for Circle to Search</string>
+    <string name="toast_turn_on_breeno_handle">Turn on holding the gesture guide bar to use Breeno Touch</string>
+    <string name="toast_allow_auto_launch">Apps → Auto launch → turn on MiCTS, then press Home outside MiCTS</string>
+    <string name="home_hold_service_label">Hold Home for Circle to Search</string>
+    <string name="home_hold_service_description">Holding Home triggers Circle to Search once it is turned on in the MiCTS settings. With button navigation it works reliably and a short press still goes home. With gesture navigation it is experimental and may be unreliable: MiCTS swaps Breeno Touch, opened by holding the gesture guide bar, for Circle to Search a few seconds later, so the guide bar and Breeno Touch on it must be on. The service reads nothing on the screen.</string>
 </resources>

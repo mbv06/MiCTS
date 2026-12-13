@@ -95,7 +95,7 @@ private fun hideLeftoverSession(): Boolean = runCatching {
 }.getOrDefault(false)
 
 /** Triggers Circle to Search, sets up the assistant service if needed and says why it failed. */
-private suspend fun triggerOrReport(context: Context, vibrate: Boolean) {
+suspend fun triggerOrReport(context: Context, vibrate: Boolean) {
     // No pause after the hide: it reaches the assistant before the show over the same binder,
     // and any wait here would let a launcher's opening animation into the screenshot
     if (hideLeftoverSession()) Log.i(LOG_TAG, "hid a leftover assistant session")

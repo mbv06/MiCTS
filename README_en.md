@@ -23,6 +23,7 @@ Trigger Circle to Search on any Android 9–16 device
 3. Set up the trigger method
    - Launching MiCTS will trigger, so you can use other apps like Quick Ball, Xposed Edge, ShortX, etc., set launching MiCTS as the action to customize the trigger method
    - MiCTS provides a trigger tile, so you can add it to the Quick Settings panel and trigger by clicking it
+   - Without root, MiCTS can trigger Circle to Search by holding Home: it works reliably with button navigation, and experimentally through Breeno Touch with gesture navigation on ColorOS. See [Circle to Search by holding Home without root](#circle-to-search-by-holding-home-without-root)
    - For Xiaomi devices, MiCTS has built-in support for `Trigger by long press gesture handle` and `Trigger by long press home button`, which can be enabled in the MiCTS settings (need to activate the module and restart the phone after installing MiCTS)
    - For Samsung devices running Android 13 and above, you can download and install "Routines+" from the [Galaxy Store](https://galaxystore.samsung.com/detail/com.samsung.android.app.routineplus) or [Good Lock](https://galaxystore.samsung.com/detail/com.samsung.android.goodlock). Then, go to Settings > Modes and Routines to create routines that launch MiCTS by Button action such as long-pressing the power button.
    
@@ -36,6 +37,7 @@ Trigger Circle to Search on any Android 9–16 device
 
 ### App Settings
 - Status: Whether the system has set up the assistant service, whether MiCTS may set it up itself, and whether the assistant may access the screen (without it Google refuses Circle to Search). Tap "i" for details; its "Assistant settings" button opens the assistant choice and screen access. A "Fix" button shows up when the service is missing and the permission is granted
+- Circle to Search on hold: Triggers Circle to Search by holding Home (the gesture guide bar with gesture navigation), off by default. Below the switch: a note for the current navigation mode and checks for the accessibility service, auto launch, the guide bar and Breeno Touch. "Fix" switches Breeno Touch itself (with WRITE_SECURE_SETTINGS granted) or opens the right settings screen. See [Circle to Search by holding Home without root](#circle-to-search-by-holding-home-without-root)
 - Default trigger delay: The delay when triggering by launching MiCTS
 - Tile trigger delay: The delay when triggering by the Quick Settings panel tile. It is counted from the moment the shade has closed, so 0 ms is usually enough
 
@@ -82,6 +84,48 @@ adb install -r -g MiCTS.apk
 ColorOS CN drops this permission when MiCTS is updated to a new version, so install updates with the same `adb install -r -g MiCTS.apk` (once, since the app is already installed)
 
 The "Status" line in the MiCTS settings shows the current state
+
+### Circle to Search by holding Home without root
+
+On ColorOS, holding Home does not call the default assistant, so MiCTS notices the hold itself through its accessibility service. The service reads nothing on the screen.
+
+- **Button navigation** works reliably: holding Home opens Circle to Search right away, and a short press still goes home
+- **Gesture navigation** is experimental and may be unreliable. ColorOS hands a hold on the gesture guide bar only to Breeno Touch, so MiCTS waits for it, closes it and opens Circle to Search: Breeno's animation shows first and Circle to Search follows a few seconds later. It works only where Breeno Touch opens: on the home screen, for example, Breeno Touch does not start, so neither does Circle to Search. If Google has not been used for a while, the first try may show nothing; try again
+
+What it needs:
+
+1. Turn on "Circle to Search on hold" in the MiCTS settings
+2. Turn on the "Hold Home for Circle to Search" service: Settings → Accessibility → Downloaded apps. If Android refuses and mentions restricted settings, allow them on the MiCTS app info page (⋮ menu), or turn the service on over adb (below)
+3. Button navigation on ColorOS:
+   - allow MiCTS to auto launch: Settings → Apps → Auto launch. Without it ColorOS does not tell MiCTS about the hold while it is in the background
+   - turn off "Press and hold the Home button to use Breeno Touch" (Settings → System navigation), or Breeno opens along with Circle to Search
+4. Gesture navigation on ColorOS (Settings → System navigation):
+   - turn off "Hide gesture guide bar"
+   - turn on "Touch and hold the gesture guide bar to use Breeno Touch"
+
+The MiCTS settings show below the switch what is still missing, and "Fix" leads to the next step.
+
+The service and Breeno Touch can be set up from a computer over adb. Auto launch and the guide bar can only be changed in the ColorOS settings. The commands work in PowerShell and Linux/macOS terminals.
+
+Turn on the service (accessibility services already on stay on):
+
+```
+adb shell 'c=com.parallelc.micts/com.parallelc.micts.HomeHoldService; v=$(settings get secure enabled_accessibility_services); case "$v" in *"$c"*) ;; ""|null) settings put secure enabled_accessibility_services "$c" ;; *) settings put secure enabled_accessibility_services "$v:$c" ;; esac; settings put secure accessibility_enabled 1'
+```
+
+Button navigation: holding Home no longer opens Breeno Touch:
+
+```
+adb shell settings put secure oplus_home_button_wake_up_ocr_enable 0
+```
+
+Gesture navigation: holding the guide bar opens Breeno Touch, which MiCTS replaces:
+
+```
+adb shell settings put secure oplus_home_handle_wake_up_ocr_enable 1
+```
+
+The "Circle to Search on hold" switch itself can only be turned on in MiCTS
 
 ### Google assistant appears instead of Circle to Search
 

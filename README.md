@@ -23,6 +23,7 @@
 3. 设置触发方式
     - 打开MiCTS即可触发，因此可以利用其他软件，比如悬浮球、Xposed Edge、ShortX等，将动作设置为打开MiCTS，实现自定义触发方式
     - MiCTS提供了一个触发磁贴，可将其添加到快速设置面板里，通过点击磁贴触发
+    - 免root时，MiCTS可以通过长按主屏幕键触发圈定即搜：按键导航下可稳定使用，ColorOS的手势导航下借助“小布识屏”实验性支持。详见[免root长按主屏幕键触发圈定即搜](#免root长按主屏幕键触发圈定即搜)
     - 对于小米设备，MiCTS内置了长按小白条触发和长按Home键触发的功能，可以在MiCTS设置里开启（安装MiCTS后需要激活模块并重启手机才能使用）
     - 对于Android版本>=13的三星设备，可以从[三星应用商店](https://galaxystore.samsung.com/detail/com.samsung.android.app.routineplus)或[Good Lock](https://galaxystore.samsung.com/detail/com.samsung.android.goodlock)里下载安装“日常程序+”，然后在“设置-模式和日常程序”里，创建日常程序通过按钮操作实现长按电源按钮等方式来启动MiCTS
 
@@ -35,6 +36,7 @@
 
 ### 应用设置
 - 状态：系统是否已配置助理服务、MiCTS是否有权限自行配置，以及是否允许助理访问屏幕（未开启时Google会拒绝圈定即搜）。点击“i”查看说明，其中的“助理设置”按钮可打开助理选择和屏幕访问设置。服务未配置且已有权限时会出现“修复”按钮
+- 长按触发圈定即搜：长按主屏幕键（手势导航下为长按手势指示条）触发圈定即搜，默认关闭。开关下方显示当前导航方式的说明，以及无障碍服务、自启动、手势指示条和“小布识屏”的检查结果。“修复”按钮会直接切换“小布识屏”设置（需已授予WRITE_SECURE_SETTINGS权限）或打开对应的设置页面。详见[免root长按主屏幕键触发圈定即搜](#免root长按主屏幕键触发圈定即搜)
 - 默认触发延迟：通过打开MiCTS触发的延迟
 - 磁贴触发延迟：通过点击快速设置面板的磁贴触发的延迟。从通知栏收起时开始计算，一般设为0ms即可
 
@@ -82,6 +84,48 @@ adb install -r -g MiCTS.apk
 将MiCTS更新到新版本时，ColorOS国行版会使该权限失效，因此请同样使用 `adb install -r -g MiCTS.apk` 安装更新（应用已安装，执行一次即可）
 
 可以在MiCTS设置的“状态”一栏查看当前情况
+
+### 免root长按主屏幕键触发圈定即搜
+
+在ColorOS上，长按主屏幕键不会唤起默认助理，因此MiCTS通过自己的无障碍服务感知长按。该服务不读取屏幕上的任何内容。
+
+- **按键导航**可稳定使用：长按主屏幕键直接打开圈定即搜，短按仍返回桌面
+- **手势导航**为实验性功能，可能不稳定。ColorOS只会把长按手势指示条交给“小布识屏”，因此MiCTS会等它打开后将其关闭，再打开圈定即搜：先出现小布的动画，几秒后才出现圈定即搜。仅在“小布识屏”能打开的地方有效：例如在桌面上“小布识屏”不会打开，圈定即搜也就不会出现。如果较长时间没用过Google，第一次可能没有反应，再试一次即可
+
+需要：
+
+1. 在MiCTS设置中开启“长按触发圈定即搜”
+2. 开启“长按主屏幕键触发圈定即搜”服务：设置 → 无障碍 → 已下载的应用。如果系统提示受限设置而无法开启，请在MiCTS的应用信息页面（⋮ 菜单）中允许受限设置，或通过adb开启该服务（见下文）
+3. ColorOS按键导航：
+   - 允许MiCTS自启动：设置 → 应用 → 自启动。否则MiCTS在后台时ColorOS不会通知它长按事件
+   - 关闭“长按主屏幕键唤醒‘小布识屏’”（设置 → 系统导航方式），否则会和圈定即搜一起打开小布
+4. ColorOS手势导航（设置 → 系统导航方式）：
+   - 关闭“隐藏手势指示条”
+   - 开启“长按手势指示条唤醒‘小布识屏’”
+
+MiCTS设置中开关下方会显示还缺少什么，“修复”按钮会引导到下一步。
+
+无障碍服务和“小布识屏”也可以在电脑上通过adb设置。自启动和手势指示条只能在ColorOS的设置中修改。以下命令适用于PowerShell以及Linux/macOS终端。
+
+开启服务（已开启的其他无障碍服务会保留）：
+
+```
+adb shell 'c=com.parallelc.micts/com.parallelc.micts.HomeHoldService; v=$(settings get secure enabled_accessibility_services); case "$v" in *"$c"*) ;; ""|null) settings put secure enabled_accessibility_services "$c" ;; *) settings put secure enabled_accessibility_services "$v:$c" ;; esac; settings put secure accessibility_enabled 1'
+```
+
+按键导航：长按主屏幕键不再打开“小布识屏”：
+
+```
+adb shell settings put secure oplus_home_button_wake_up_ocr_enable 0
+```
+
+手势导航：长按手势指示条打开“小布识屏”，MiCTS会将其替换：
+
+```
+adb shell settings put secure oplus_home_handle_wake_up_ocr_enable 1
+```
+
+“长按触发圈定即搜”开关本身只能在MiCTS中开启
 
 ### 触发出来是Google助理，不是圈定即搜
 

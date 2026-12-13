@@ -214,6 +214,7 @@ fun SettingsPage(
         val xposedConfig by viewModel.xposedConfig.collectAsState()
 
         AssistantServiceStatus()
+        HomeHoldStatus()
 
         ListItem(
             headlineContent = {

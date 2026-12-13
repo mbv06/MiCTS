@@ -44,4 +44,21 @@
     <string name="fix_permission_granted">Выдано. Приложение само настроит сервис, если система его сбросит</string>
     <string name="fix_permission_missing">Не выдано. Выполните на компьютере:\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS\nЕсли команда отклонена (ColorOS), установите этот же APK ещё раз поверх приложения:\nadb install -r -g MiCTS.apk</string>
     <string name="assistant_service_unset_toast">Сервис ассистента не настроен. Подробности: зажмите значок приложения → Настройки</string>
+    <string name="home_hold">Circle to Search по удержанию</string>
+    <string name="status_auto_launch">Автозапуск</string>
+    <string name="status_breeno_off">Breeno выкл.</string>
+    <string name="auto_launch_unknown">Автозапуск подтвердится после любого нажатия «Домой», пока MiCTS не на экране</string>
+    <string name="toast_enable_home_hold">Скачанные приложения → «Удержание «Домой» для Circle to Search» → включите</string>
+    <string name="toast_breeno_hold_off">Удержание «Домой» больше не открывает Breeno</string>
+    <string name="toast_turn_off_breeno_hold">Выключите удержание «Домой» для «Быстрого поиска Breeno»</string>
+    <string name="home_hold_buttons_note">Навигация кнопками: удержание «Домой» сразу открывает Circle to Search, работает штатно</string>
+    <string name="home_hold_gestures_note">Навигация жестами — экспериментально, может работать нестабильно: удержание панели подсказок по жестам открывает «Быстрый поиск Breeno», а MiCTS через несколько секунд подменяет его на Circle to Search. Работает только там, где открывается Breeno, например не на главном экране. Нужны включённые панель подсказок и Breeno на ней</string>
+    <string name="status_gesture_bar">Панель подсказок</string>
+    <string name="toast_show_gesture_bar">Выключите «Скрыть панель с подсказками по использованию жестов»</string>
+    <string name="status_breeno_handle">Breeno на панели</string>
+    <string name="toast_breeno_handle_on">Удержание панели подсказок снова открывает Breeno, MiCTS подменит его на Circle to Search</string>
+    <string name="toast_turn_on_breeno_handle">Включите удержание панели подсказок для «Быстрого поиска Breeno»</string>
+    <string name="toast_allow_auto_launch">Приложения → Автозапуск → включите MiCTS, затем нажмите «Домой» вне MiCTS</string>
+    <string name="home_hold_service_label">Удержание «Домой» для Circle to Search</string>
+    <string name="home_hold_service_description">Удержание «Домой» запускает Circle to Search, если это включено в настройках MiCTS. В навигации кнопками работает штатно, короткое нажатие по-прежнему ведёт на главный экран. В навигации жестами — экспериментально и может работать нестабильно: MiCTS через несколько секунд подменяет на Circle to Search «Быстрый поиск Breeno», который открывается удержанием панели подсказок по жестам, поэтому панель подсказок и Breeno на ней должны быть включены. Служба ничего не читает с экрана.</string>
 </resources>

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.Info
@@ -124,19 +125,28 @@ fun AssistantServiceStatus() {
     }
 }
 
-private tailrec fun Context.findActivity(): Activity? = when (this) {
+internal tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()
     else -> null
 }
 
+/** [ok] null means not known yet */
 @Composable
-private fun StatusMark(ok: Boolean, label: String) {
+internal fun StatusMark(ok: Boolean?, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(
-            imageVector = if (ok) Icons.Filled.CheckCircle else Icons.Filled.Cancel,
+            imageVector = when (ok) {
+                true -> Icons.Filled.CheckCircle
+                false -> Icons.Filled.Cancel
+                null -> Icons.AutoMirrored.Outlined.HelpOutline
+            },
             contentDescription = null,
-            tint = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+            tint = when (ok) {
+                true -> MaterialTheme.colorScheme.primary
+                false -> MaterialTheme.colorScheme.error
+                null -> MaterialTheme.colorScheme.onSurfaceVariant
+            },
             modifier = Modifier.size(16.dp)
         )
         Text(label)

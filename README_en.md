@@ -137,6 +137,10 @@ This is likely due to the tombstone mechanism. Check if your device has related 
 
 This issue should not occur when the `System trigger service` is set to `CSHelper` in the Module Settings
 
+### "Visit" and links in Circle to Search open nothing
+
+This happens on ColorOS when Samsung Internet is the default browser. Google opens web links in a browser tab, and once Samsung Internet has been swiped away from recent apps, ColorOS does not let Google start it, so the link silently does nothing. Allowing the browser to auto launch does not help. Choose another default browser, such as Chrome or Vivaldi, or do not swipe Samsung Internet away. If the browser is running again, open Circle to Search anew
+
 ## Translation Contributing
 
 You can contribute translation through [Crowdin](https://crowdin.com/project/micts)

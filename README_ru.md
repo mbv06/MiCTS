@@ -2,11 +2,11 @@
 
 
 
-[![Звёзды](https://img.shields.io/github/stars/parallelcc/MiCTS?label=%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B)](https://github.com/parallelcc/MiCTS) [![Скачивания](https://img.shields.io/github/downloads/parallelcc/MiCTS/total?label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F)](https://github.com/parallelcc/MiCTS/releases) [![Релиз](https://img.shields.io/github/v/release/parallelcc/MiCTS?label=%D0%A0%D0%B5%D0%BB%D0%B8%D0%B7)](https://github.com/parallelcc/MiCTS/releases/latest)  [![DeepWiki](https://img.shields.io/badge/DeepWiki-parallelcc%2FMiCTS-blue.svg?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAyCAYAAAAnWDnqAAAAAXNSR0IArs4c6QAAA05JREFUaEPtmUtyEzEQhtWTQyQLHNak2AB7ZnyXZMEjXMGeK/AIi+QuHrMnbChYY7MIh8g01fJoopFb0uhhEqqcbWTp06/uv1saEDv4O3n3dV60RfP947Mm9/SQc0ICFQgzfc4CYZoTPAswgSJCCUJUnAAoRHOAUOcATwbmVLWdGoH//PB8mnKqScAhsD0kYP3j/Yt5LPQe2KvcXmGvRHcDnpxfL2zOYJ1mFwrryWTz0advv1Ut4CJgf5uhDuDj5eUcAUoahrdY/56ebRWeraTjMt/00Sh3UDtjgHtQNHwcRGOC98BJEAEymycmYcWwOprTgcB6VZ5JK5TAJ+fXGLBm3FDAmn6oPPjR4rKCAoJCal2eAiQp2x0vxTPB3ALO2CRkwmDy5WohzBDwSEFKRwPbknEggCPB/imwrycgxX2NzoMCHhPkDwqYMr9tRcP5qNrMZHkVnOjRMWwLCcr8ohBVb1OMjxLwGCvjTikrsBOiA6fNyCrm8V1rP93iVPpwaE+gO0SsWmPiXB+jikdf6SizrT5qKasx5j8ABbHpFTx+vFXp9EnYQmLx02h1QTTrl6eDqxLnGjporxl3NL3agEvXdT0WmEost648sQOYAeJS9Q7bfUVoMGnjo4AZdUMQku50McDcMWcBPvr0SzbTAFDfvJqwLzgxwATnCgnp4wDl6Aa+Ax283gghmj+vj7feE2KBBRMW3FzOpLOADl0Isb5587h/U4gGvkt5v60Z1VLG8BhYjbzRwyQZemwAd6cCR5/XFWLYZRIMpX39AR0tjaGGiGzLVyhse5C9RKC6ai42ppWPKiBagOvaYk8lO7DajerabOZP46Lby5wKjw1HCRx7p9sVMOWGzb/vA1hwiWc6jm3MvQDTogQkiqIhJV0nBQBTU+3okKCFDy9WwferkHjtxib7t3xIUQtHxnIwtx4mpg26/HfwVNVDb4oI9RHmx5WGelRVlrtiw43zboCLaxv46AZeB3IlTkwouebTr1y2NjSpHz68WNFjHvupy3q8TFn3Hos2IAk4Ju5dCo8B3wP7VPr/FGaKiG+T+v+TQqIrOqMTL1VdWV1DdmcbO8KXBz6esmYWYKPwDL5b5FA1a0hwapHiom0r/cKaoqr+27/XcrS5UwSMbQAAAABJRU5ErkJggg==)](https://deepwiki.com/parallelcc/MiCTS)
+[![Звёзды](https://img.shields.io/github/stars/parallelcc/MiCTS?label=%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B)](https://github.com/parallelcc/MiCTS) [![Скачивания](https://img.shields.io/github/downloads/mbv06/MiCTS/total?label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F)](https://github.com/mbv06/MiCTS/releases) [![Релиз](https://img.shields.io/github/v/release/mbv06/MiCTS?label=%D0%A0%D0%B5%D0%BB%D0%B8%D0%B7)](https://github.com/mbv06/MiCTS/releases/latest)  [![DeepWiki](https://img.shields.io/badge/DeepWiki-parallelcc%2FMiCTS-blue.svg?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAyCAYAAAAnWDnqAAAAAXNSR0IArs4c6QAAA05JREFUaEPtmUtyEzEQhtWTQyQLHNak2AB7ZnyXZMEjXMGeK/AIi+QuHrMnbChYY7MIh8g01fJoopFb0uhhEqqcbWTp06/uv1saEDv4O3n3dV60RfP947Mm9/SQc0ICFQgzfc4CYZoTPAswgSJCCUJUnAAoRHOAUOcATwbmVLWdGoH//PB8mnKqScAhsD0kYP3j/Yt5LPQe2KvcXmGvRHcDnpxfL2zOYJ1mFwrryWTz0advv1Ut4CJgf5uhDuDj5eUcAUoahrdY/56ebRWeraTjMt/00Sh3UDtjgHtQNHwcRGOC98BJEAEymycmYcWwOprTgcB6VZ5JK5TAJ+fXGLBm3FDAmn6oPPjR4rKCAoJCal2eAiQp2x0vxTPB3ALO2CRkwmDy5WohzBDwSEFKRwPbknEggCPB/imwrycgxX2NzoMCHhPkDwqYMr9tRcP5qNrMZHkVnOjRMWwLCcr8ohBVb1OMjxLwGCvjTikrsBOiA6fNyCrm8V1rP93iVPpwaE+gO0SsWmPiXB+jikdf6SizrT5qKasx5j8ABbHpFTx+vFXp9EnYQmLx02h1QTTrl6eDqxLnGjporxl3NL3agEvXdT0WmEost648sQOYAeJS9Q7bfUVoMGnjo4AZdUMQku50McDcMWcBPvr0SzbTAFDfvJqwLzgxwATnCgnp4wDl6Aa+Ax283gghmj+vj7feE2KBBRMW3FzOpLOADl0Isb5587h/U4gGvkt5v60Z1VLG8BhYjbzRwyQZemwAd6cCR5/XFWLYZRIMpX39AR0tjaGGiGzLVyhse5C9RKC6ai42ppWPKiBagOvaYk8lO7DajerabOZP46Lby5wKjw1HCRx7p9sVMOWGzb/vA1hwiWc6jm3MvQDTogQkiqIhJV0nBQBTU+3okKCFDy9WwferkHjtxib7t3xIUQtHxnIwtx4mpg26/HfwVNVDb4oI9RHmx5WGelRVlrtiw43zboCLaxv46AZeB3IlTkwouebTr1y2NjSpHz68WNFjHvupy3q8TFn3Hos2IAk4Ju5dCo8B3wP7VPr/FGaKiG+T+v+TQqIrOqMTL1VdWV1DdmcbO8KXBz6esmYWYKPwDL5b5FA1a0hwapHiom0r/cKaoqr+27/XcrS5UwSMbQAAAABJRU5ErkJggg==)](https://deepwiki.com/parallelcc/MiCTS)
 
 
 
-[简体中文](/README.md)&nbsp;&nbsp;|&nbsp;&nbsp;[English](/README_en.md)&nbsp;&nbsp;|&nbsp;&nbsp;Русский&nbsp;&nbsp;|&nbsp;&nbsp;[Türkçe](/README_tr.md)&nbsp;&nbsp;|&nbsp;&nbsp;[فارسی](/README_fa.md)
+[简体中文](/README_zh.md)&nbsp;&nbsp;|&nbsp;&nbsp;[English](/README.md)&nbsp;&nbsp;|&nbsp;&nbsp;Русский&nbsp;&nbsp;|&nbsp;&nbsp;[Türkçe](/README_tr.md)&nbsp;&nbsp;|&nbsp;&nbsp;[فارسی](/README_fa.md)
 
 
 
@@ -15,6 +15,28 @@
 
 
 *Это приложение предназначено только для запуска Circle to Search и не может решать проблемы, которые могут возникнуть после запуска*
+
+
+
+## Об этом форке
+
+Это форк [parallelcc/MiCTS](https://github.com/parallelcc/MiCTS). С ним MiCTS надёжно работает **без root** на телефонах, где оригинал только пишет «Триггер не сработал!». Разрабатывается и проверяется на OnePlus с китайской ColorOS (Android 17).
+
+Что добавлено к оригиналу:
+
+- **Восстановление сервиса ассистента.** Китайская ColorOS может оставить сервис ассистента Google ненастроенным, и тогда ничего не запускается. MiCTS сам настраивает его заново. Для этого нужно разрешение, которое выдаётся через adb: [как его выдать](#пишет-сервис-ассистента-не-настроен)
+
+- **Показывает, что не так, и помогает исправить.** В настройках есть строка статуса, а кнопка «Исправить» ведёт на нужный системный экран. Первый запуск делает то же самое, если Google ещё не выбран ассистентом
+
+- **Запуск удержанием «Домой» без root.** На ColorOS с навигацией кнопками работает надёжно, с жестами — экспериментально: [как настроить](#circle-to-search-по-удержанию-домой-без-root)
+
+- **В кадр попадает нужный экран.** Плитка ждёт, пока закроется шторка, а запуск с задержкой больше не захватывает чёрный экран
+
+- **Работает и после сворачивания Circle to Search.** Google может оставить старую сессию открытой и не реагировать на новые запуски, поэтому MiCTS сначала закрывает её
+
+Функции для LSPosed (root) такие же, как в оригинале.
+
+Скачать: [последний релиз](https://github.com/mbv06/MiCTS/releases/latest). Он подписан другим ключом, поэтому сначала удалите оригинальный MiCTS.
 
 
 

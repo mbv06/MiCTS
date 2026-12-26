@@ -1,150 +1,168 @@
 # MiCTS
 
-[![Stars](https://img.shields.io/github/stars/parallelcc/MiCTS)](https://github.com/parallelcc/MiCTS) [![Downloads](https://img.shields.io/github/downloads/parallelcc/MiCTS/total)](https://github.com/parallelcc/MiCTS/releases) [![Release](https://img.shields.io/github/v/release/parallelcc/MiCTS)](https://github.com/parallelcc/MiCTS/releases/latest) [![DeepWiki](https://img.shields.io/badge/DeepWiki-parallelcc%2FMiCTS-blue.svg?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAyCAYAAAAnWDnqAAAAAXNSR0IArs4c6QAAA05JREFUaEPtmUtyEzEQhtWTQyQLHNak2AB7ZnyXZMEjXMGeK/AIi+QuHrMnbChYY7MIh8g01fJoopFb0uhhEqqcbWTp06/uv1saEDv4O3n3dV60RfP947Mm9/SQc0ICFQgzfc4CYZoTPAswgSJCCUJUnAAoRHOAUOcATwbmVLWdGoH//PB8mnKqScAhsD0kYP3j/Yt5LPQe2KvcXmGvRHcDnpxfL2zOYJ1mFwrryWTz0advv1Ut4CJgf5uhDuDj5eUcAUoahrdY/56ebRWeraTjMt/00Sh3UDtjgHtQNHwcRGOC98BJEAEymycmYcWwOprTgcB6VZ5JK5TAJ+fXGLBm3FDAmn6oPPjR4rKCAoJCal2eAiQp2x0vxTPB3ALO2CRkwmDy5WohzBDwSEFKRwPbknEggCPB/imwrycgxX2NzoMCHhPkDwqYMr9tRcP5qNrMZHkVnOjRMWwLCcr8ohBVb1OMjxLwGCvjTikrsBOiA6fNyCrm8V1rP93iVPpwaE+gO0SsWmPiXB+jikdf6SizrT5qKasx5j8ABbHpFTx+vFXp9EnYQmLx02h1QTTrl6eDqxLnGjporxl3NL3agEvXdT0WmEost648sQOYAeJS9Q7bfUVoMGnjo4AZdUMQku50McDcMWcBPvr0SzbTAFDfvJqwLzgxwATnCgnp4wDl6Aa+Ax283gghmj+vj7feE2KBBRMW3FzOpLOADl0Isb5587h/U4gGvkt5v60Z1VLG8BhYjbzRwyQZemwAd6cCR5/XFWLYZRIMpX39AR0tjaGGiGzLVyhse5C9RKC6ai42ppWPKiBagOvaYk8lO7DajerabOZP46Lby5wKjw1HCRx7p9sVMOWGzb/vA1hwiWc6jm3MvQDTogQkiqIhJV0nBQBTU+3okKCFDy9WwferkHjtxib7t3xIUQtHxnIwtx4mpg26/HfwVNVDb4oI9RHmx5WGelRVlrtiw43zboCLaxv46AZeB3IlTkwouebTr1y2NjSpHz68WNFjHvupy3q8TFn3Hos2IAk4Ju5dCo8B3wP7VPr/FGaKiG+T+v+TQqIrOqMTL1VdWV1DdmcbO8KXBz6esmYWYKPwDL5b5FA1a0hwapHiom0r/cKaoqr+27/XcrS5UwSMbQAAAABJRU5ErkJggg==)](https://deepwiki.com/parallelcc/MiCTS)
+[![Stars](https://img.shields.io/github/stars/parallelcc/MiCTS)](https://github.com/parallelcc/MiCTS) [![Downloads](https://img.shields.io/github/downloads/mbv06/MiCTS/total)](https://github.com/mbv06/MiCTS/releases) [![Release](https://img.shields.io/github/v/release/mbv06/MiCTS)](https://github.com/mbv06/MiCTS/releases/latest)  [![DeepWiki](https://img.shields.io/badge/DeepWiki-parallelcc%2FMiCTS-blue.svg?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAyCAYAAAAnWDnqAAAAAXNSR0IArs4c6QAAA05JREFUaEPtmUtyEzEQhtWTQyQLHNak2AB7ZnyXZMEjXMGeK/AIi+QuHrMnbChYY7MIh8g01fJoopFb0uhhEqqcbWTp06/uv1saEDv4O3n3dV60RfP947Mm9/SQc0ICFQgzfc4CYZoTPAswgSJCCUJUnAAoRHOAUOcATwbmVLWdGoH//PB8mnKqScAhsD0kYP3j/Yt5LPQe2KvcXmGvRHcDnpxfL2zOYJ1mFwrryWTz0advv1Ut4CJgf5uhDuDj5eUcAUoahrdY/56ebRWeraTjMt/00Sh3UDtjgHtQNHwcRGOC98BJEAEymycmYcWwOprTgcB6VZ5JK5TAJ+fXGLBm3FDAmn6oPPjR4rKCAoJCal2eAiQp2x0vxTPB3ALO2CRkwmDy5WohzBDwSEFKRwPbknEggCPB/imwrycgxX2NzoMCHhPkDwqYMr9tRcP5qNrMZHkVnOjRMWwLCcr8ohBVb1OMjxLwGCvjTikrsBOiA6fNyCrm8V1rP93iVPpwaE+gO0SsWmPiXB+jikdf6SizrT5qKasx5j8ABbHpFTx+vFXp9EnYQmLx02h1QTTrl6eDqxLnGjporxl3NL3agEvXdT0WmEost648sQOYAeJS9Q7bfUVoMGnjo4AZdUMQku50McDcMWcBPvr0SzbTAFDfvJqwLzgxwATnCgnp4wDl6Aa+Ax283gghmj+vj7feE2KBBRMW3FzOpLOADl0Isb5587h/U4gGvkt5v60Z1VLG8BhYjbzRwyQZemwAd6cCR5/XFWLYZRIMpX39AR0tjaGGiGzLVyhse5C9RKC6ai42ppWPKiBagOvaYk8lO7DajerabOZP46Lby5wKjw1HCRx7p9sVMOWGzb/vA1hwiWc6jm3MvQDTogQkiqIhJV0nBQBTU+3okKCFDy9WwferkHjtxib7t3xIUQtHxnIwtx4mpg26/HfwVNVDb4oI9RHmx5WGelRVlrtiw43zboCLaxv46AZeB3IlTkwouebTr1y2NjSpHz68WNFjHvupy3q8TFn3Hos2IAk4Ju5dCo8B3wP7VPr/FGaKiG+T+v+TQqIrOqMTL1VdWV1DdmcbO8KXBz6esmYWYKPwDL5b5FA1a0hwapHiom0r/cKaoqr+27/XcrS5UwSMbQAAAABJRU5ErkJggg==)](https://deepwiki.com/parallelcc/MiCTS)
 
-简体中文&nbsp;&nbsp;|&nbsp;&nbsp;[English](/README_en.md)&nbsp;&nbsp;|&nbsp;&nbsp;[Русский](/README_ru.md)&nbsp;&nbsp;|&nbsp;&nbsp;[Türkçe](/README_tr.md)&nbsp;&nbsp;|&nbsp;&nbsp;[فارسی](/README_fa.md)
+English&nbsp;&nbsp;|&nbsp;&nbsp;[简体中文](/README_zh.md)&nbsp;&nbsp;|&nbsp;&nbsp;[Русский](/README_ru.md)&nbsp;&nbsp;|&nbsp;&nbsp;[Türkçe](/README_tr.md)&nbsp;&nbsp;|&nbsp;&nbsp;[فارسی](/README_fa.md)
 
-在任意Android 9–16设备上触发圈定即搜（Circle to Search）功能
+Trigger Circle to Search on any Android 9–16 device
 
-*本应用只负责触发圈定即搜，无法处理触发成功后可能出现的问题*
+*This app only aims to trigger Circle to Search and cannot handle issues that may occur after triggering successfully*
 
-## 使用方法
+## About this fork
 
-1. 安装最新版[Google](https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox)应用，开启自启动，关闭后台限制，将默认助理应用设置为Google
+This is a fork of [parallelcc/MiCTS](https://github.com/parallelcc/MiCTS). It makes MiCTS work reliably **without root** on phones where the original only shows "Trigger failed!". It is developed and tested on OnePlus phones with ColorOS for China (Android 17).
 
+What it adds to the original:
 
-2. 安装并打开MiCTS
-    - 如果幸运的话，在不需要root的情况下，打开MiCTS就会直接触发圈定即搜
-    - 如果没有反应，大概率是因为Google对你的设备禁用了圈定即搜功能（可以通过在Logcat日志中查找`Omni invocation failed: not enabled`确认），在有root的情况下，可以尝试以下方法：
-        - 在LSPosed里激活模块，在[MiCTS设置](#进入设置的方式)里开启`Google机型伪装`后，强制重启Google
-        - 如果还是不行，使用[GMS-Flags](https://github.com/polodarb/GMS-Flags)，将`com.google.android.apps.search.omnient.device`的flag`45631784`设为true
+- **Restores the assistant service.** ColorOS for China can leave Google's assistant service unset, and then nothing triggers. MiCTS sets it up again by itself. It needs a permission granted over adb, see [how to grant it](#prompt-assistant-service-is-not-set-up)
+- **Shows what is wrong and helps to fix it.** A status line in the settings shows what is missing, and "Fix" leads to the right system screen. The first launch does the same if Google is not the default assistant yet
+- **Triggers by holding Home without root.** Works reliably with button navigation on ColorOS, and experimentally with gestures, see [the setup](#circle-to-search-by-holding-home-without-root)
+- **Captures the right screen.** The Quick Settings tile waits until the shade has closed, and a launch with a delay no longer captures a black screen
+- **Keeps working after Circle to Search is minimized.** Google can leave its old session open and ignore new launches, so MiCTS closes that session first
 
+The LSPosed (root) features are the same as in the original.
 
-3. 设置触发方式
-    - 打开MiCTS即可触发，因此可以利用其他软件，比如悬浮球、Xposed Edge、ShortX等，将动作设置为打开MiCTS，实现自定义触发方式
-    - MiCTS提供了一个触发磁贴，可将其添加到快速设置面板里，通过点击磁贴触发
-    - 免root时，MiCTS可以通过长按主屏幕键触发圈定即搜：按键导航下可稳定使用，ColorOS的手势导航下借助“小布识屏”实验性支持。详见[免root长按主屏幕键触发圈定即搜](#免root长按主屏幕键触发圈定即搜)
-    - 对于小米设备，MiCTS内置了长按小白条触发和长按Home键触发的功能，可以在MiCTS设置里开启（安装MiCTS后需要激活模块并重启手机才能使用）
-    - 对于Android版本>=13的三星设备，可以从[三星应用商店](https://galaxystore.samsung.com/detail/com.samsung.android.app.routineplus)或[Good Lock](https://galaxystore.samsung.com/detail/com.samsung.android.goodlock)里下载安装“日常程序+”，然后在“设置-模式和日常程序”里，创建日常程序通过按钮操作实现长按电源按钮等方式来启动MiCTS
+Download: [latest release](https://github.com/mbv06/MiCTS/releases/latest). It is signed with a different key, so uninstall the original MiCTS first.
 
-## 设置
+## How to Use
 
-### 进入设置的方式
-- 长按MiCTS应用图标，出现设置选项，点击进入
-- 从LSPosed模块页面，点击MiCTS，再点击设置图标进入
-- 长按快速设置面板的磁贴进入
-
-### 应用设置
-- 状态：系统是否已配置助理服务、MiCTS是否有权限自行配置，以及是否允许助理访问屏幕（未开启时Google会拒绝圈定即搜）。点击“i”查看说明，其中的“助理设置”按钮可打开助理选择和屏幕访问设置。服务未配置且已有权限时会出现“修复”按钮
-- 长按触发圈定即搜：长按主屏幕键（手势导航下为长按手势指示条）触发圈定即搜，默认关闭。开关下方显示当前导航方式的说明，以及无障碍服务、自启动、手势指示条和“小布识屏”的检查结果。“修复”按钮会直接切换“小布识屏”设置（需已授予WRITE_SECURE_SETTINGS权限）或打开对应的设置页面。详见[免root长按主屏幕键触发圈定即搜](#免root长按主屏幕键触发圈定即搜)
-- 默认触发延迟：通过打开MiCTS触发的延迟。建议保持0ms（默认）：圈定即搜会在桌面的打开动画开始之前触发，较短的延迟可能会截到该动画
-- 磁贴触发延迟：通过点击快速设置面板的磁贴触发的延迟。从通知栏收起时开始计算，一般保持0ms（默认）即可，仅当仍截到通知栏时再调大
-- 异步触发：无需开启。磁贴触发和带延迟的触发本来就不会阻塞屏幕，延迟为0ms时开关没有区别
-
-### 模块设置
-需要在LSPosed里激活模块
-
-- 系统触发服务：触发所使用的系统服务，只会显示当前支持的选项，依赖作用域选择系统框架
-   - VIS：支持Android 9–16，需要将默认助理应用设置为Google，触发时一些设备的屏幕边缘会闪，没有激活模块的情况下只能使用此服务
-   - CSHelper：支持Android 14 QPR3及以上，不需要设置默认助理应用，触发时屏幕边缘不会闪
-   - CSService：支持Android 15及以上，圈定即搜专用的服务，效果同CSHelper
+1. Install the latest version of [Google](https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox), enable auto-start, disable background restrictions, and set Google as the default assistant app
 
 
-- 长按小白条触发：仅支持小米设备，依赖作用域选择系统桌面
+2. Install and launch MiCTS
+   - If you're lucky, Circle to Search will be triggered directly without root when launching MiCTS
+   - If nothing happened, most likely it's because Google disabled Circle to Search for your device (you can confirm by checking the message `Omni invocation failed: not enabled` in Logcat). Try the following **with root**:
+     - Activate the module in LSPosed, enable `Device spoof for Google` in the [MiCTS settings](#how-to-enter-settings), and force restart Google
+     - If it still doesn't work, then change `com.google.android.apps.search.omnient.device` flag `45631784` to true using [GMS-Flags](https://github.com/polodarb/GMS-Flags)
 
 
-- 长按Home键触发：仅支持小米设备，依赖作用域选择系统框架
+3. Set up the trigger method
+   - Launching MiCTS will trigger, so you can use other apps like Quick Ball, Xposed Edge, ShortX, etc., set launching MiCTS as the action to customize the trigger method
+   - MiCTS provides a trigger tile, so you can add it to the Quick Settings panel and trigger by clicking it
+   - Without root, MiCTS can trigger Circle to Search by holding Home: it works reliably with button navigation, and experimentally through Breeno Touch with gesture navigation on ColorOS. See [Circle to Search by holding Home without root](#circle-to-search-by-holding-home-without-root)
+   - For Xiaomi devices, MiCTS has built-in support for `Trigger by long press gesture handle` and `Trigger by long press home button`, which can be enabled in the MiCTS settings (need to activate the module and restart the phone after installing MiCTS)
+   - For Samsung devices running Android 13 and above, you can download and install "Routines+" from the [Galaxy Store](https://galaxystore.samsung.com/detail/com.samsung.android.app.routineplus) or [Good Lock](https://galaxystore.samsung.com/detail/com.samsung.android.goodlock). Then, go to Settings > Modes and Routines to create routines that launch MiCTS by Button action such as long-pressing the power button.
+   
 
- 
-- Google机型伪装：依赖作用域选择Google
-   - 制造商：修改Google读取到的ro.product.manufacturer
-   - 品牌：修改Google读取到的ro.product.brand
-   - 型号：修改Google读取到的ro.product.model
-   - 设备：修改Google读取到的ro.product.device 
+## Settings
 
-## 常见问题
+### How to enter Settings
+- Long press the MiCTS app icon to show the Settings option, then click to enter
+- From the Modules page in LSPosed, click MiCTS, then click the settings icon to enter
+- Long press the Quick Settings panel tile to enter
 
-### 提示“触发失败！”
+### App Settings
+- Status: Whether the system has set up the assistant service, whether MiCTS may set it up itself, and whether the assistant may access the screen (without it Google refuses Circle to Search). Tap "i" for details; its "Assistant settings" button opens the assistant choice and screen access. A "Fix" button shows up when the service is missing and the permission is granted
+- Circle to Search on hold: Triggers Circle to Search by holding Home (the gesture guide bar with gesture navigation), off by default. Below the switch: a note for the current navigation mode and checks for the accessibility service, auto launch, the guide bar and Breeno Touch. "Fix" switches Breeno Touch itself (with WRITE_SECURE_SETTINGS granted) or opens the right settings screen. See [Circle to Search by holding Home without root](#circle-to-search-by-holding-home-without-root)
+- Default trigger delay: The delay when triggering by launching MiCTS. Best left at 0 ms (the default): Circle to Search then starts before the launcher's opening animation. A short delay can capture that animation
+- Tile trigger delay: The delay when triggering by the Quick Settings panel tile. It is counted from the moment the shade has closed, so 0 ms (the default) is usually enough. Increase it only if the shade still gets captured
+- Async trigger: Can be left off. Tile launches and launches with a delay don't block the screen anyway, and at 0 ms it makes no difference
 
-大概率是没有将Google设为默认助理，检查一下
+### Module Settings
+Need to activate the module in LSPosed
+- System trigger service: The system service used by triggering. Only the services supported will be shown. Need to add System Framework to the scope in LSPosed
+   - VIS: Supports on Android 9-16. Need to set Google as the default assistant app and the screen edge will flash when triggering for some devices. If the module is not activated, only this service will be used
+   - CSHelper: Supports on Android 14 QPR3 and above. Don’t need to set Google as the default assistant app and the screen edge will not flash when triggering
+   - CSService: Supports on Android 15 and above. A dedicated service for Circle to Search, same effect as CSHelper
 
-### 提示“助理服务未配置”
 
-已将Google设为默认助理，但系统没有连接它的服务，例如ColorOS国行版重启后就会出现。通过adb授予一次权限后，MiCTS可以自行恢复该服务：
+- Trigger by long press gesture handle: Only supports on Xiaomi devices. Need to add System Launcher/POCO Launcher to the scope in LSPosed
+
+
+- Trigger by long press home button: Only supports on Xiaomi devices. Need to add System Framework to the scope in LSPosed
+
+
+- Device spoof for Google: Need to add Google to the scope in LSPosed
+   - Manufacturer: Modify the `ro.product.manufacturer` value that Google reads
+   - Brand: Modify the `ro.product.brand` value that Google reads
+   - Model: Modify the `ro.product.model` value that Google reads
+   - Device: Modify the `ro.product.device` value that Google reads
+
+## FAQ
+
+### Prompt "Trigger failed!"
+
+Most likely because Google is not set as the default assistant, check it
+
+### Prompt "Assistant service is not set up"
+
+Google is the default assistant, but the system did not connect its service, as happens on ColorOS CN after a reboot. MiCTS can bring the service back itself once it gets a permission over adb:
 
 ```
 adb shell pm grant com.parallelc.micts android.permission.WRITE_SECURE_SETTINGS
 ```
 
-ColorOS国行版会拒绝这条命令。此时请将以下命令连续执行两次；首次安装时 `-g` 不会授予该权限，只有更新时才会：
+ColorOS CN rejects this command. There, run this command twice in a row; on a first install `-g` does not grant this permission, only on an update:
 
 ```
 adb install -r -g MiCTS.apk
 ```
 
-将MiCTS更新到新版本时，ColorOS国行版会使该权限失效，因此请同样使用 `adb install -r -g MiCTS.apk` 安装更新（应用已安装，执行一次即可）
+ColorOS CN drops this permission when MiCTS is updated to a new version, so install updates with the same `adb install -r -g MiCTS.apk` (once, since the app is already installed)
 
-可以在MiCTS设置的“状态”一栏查看当前情况
+The "Status" line in the MiCTS settings shows the current state
 
-### 免root长按主屏幕键触发圈定即搜
+### Circle to Search by holding Home without root
 
-在ColorOS上，长按主屏幕键不会唤起默认助理，因此MiCTS通过自己的无障碍服务感知长按。该服务不读取屏幕上的任何内容。
+On ColorOS, holding Home does not call the default assistant, so MiCTS notices the hold itself through its accessibility service. The service reads nothing on the screen.
 
-- **按键导航**可稳定使用：长按主屏幕键直接打开圈定即搜，短按仍返回桌面
-- **手势导航**为实验性功能，可能不稳定。ColorOS只会把长按手势指示条交给“小布识屏”，因此MiCTS会等它打开后将其关闭，再打开圈定即搜：先出现小布的动画，几秒后才出现圈定即搜。仅在“小布识屏”能打开的地方有效：例如在桌面上“小布识屏”不会打开，圈定即搜也就不会出现。如果较长时间没用过Google，第一次可能没有反应，再试一次即可
+- **Button navigation** works reliably: holding Home opens Circle to Search right away, and a short press still goes home
+- **Gesture navigation** is experimental and may be unreliable. ColorOS hands a hold on the gesture guide bar only to Breeno Touch, so MiCTS waits for it, closes it and opens Circle to Search: Breeno's animation shows first and Circle to Search follows a few seconds later. It works only where Breeno Touch opens: on the home screen, for example, Breeno Touch does not start, so neither does Circle to Search. If Google has not been used for a while, the first try may show nothing; try again
 
-需要：
+What it needs:
 
-1. 在MiCTS设置中开启“长按触发圈定即搜”
-2. 开启“长按主屏幕键触发圈定即搜”服务：设置 → 无障碍 → 已下载的应用。如果系统提示受限设置而无法开启，请在MiCTS的应用信息页面（⋮ 菜单）中允许受限设置，或通过adb开启该服务（见下文）
-3. ColorOS按键导航：
-   - 允许MiCTS自启动：设置 → 应用 → 自启动。否则MiCTS在后台时ColorOS不会通知它长按事件
-   - 关闭“长按主屏幕键唤醒‘小布识屏’”（设置 → 系统导航方式），否则会和圈定即搜一起打开小布
-4. ColorOS手势导航（设置 → 系统导航方式）：
-   - 关闭“隐藏手势指示条”
-   - 开启“长按手势指示条唤醒‘小布识屏’”
+1. Turn on "Circle to Search on hold" in the MiCTS settings
+2. Turn on the "Hold Home for Circle to Search" service: Settings → Accessibility → Downloaded apps. If Android refuses and mentions restricted settings, allow them on the MiCTS app info page (⋮ menu), or turn the service on over adb (below)
+3. Button navigation on ColorOS:
+   - allow MiCTS to auto launch: Settings → Apps → Auto launch. Without it ColorOS does not tell MiCTS about the hold while it is in the background
+   - turn off "Press and hold the Home button to use Breeno Touch" (Settings → System navigation), or Breeno opens along with Circle to Search
+4. Gesture navigation on ColorOS (Settings → System navigation):
+   - turn off "Hide gesture guide bar"
+   - turn on "Touch and hold the gesture guide bar to use Breeno Touch"
 
-MiCTS设置中开关下方会显示还缺少什么，“修复”按钮会引导到下一步。
+The MiCTS settings show below the switch what is still missing, and "Fix" leads to the next step.
 
-无障碍服务和“小布识屏”也可以在电脑上通过adb设置。自启动和手势指示条只能在ColorOS的设置中修改。以下命令适用于PowerShell以及Linux/macOS终端。
+The service and Breeno Touch can be set up from a computer over adb. Auto launch and the guide bar can only be changed in the ColorOS settings. The commands work in PowerShell and Linux/macOS terminals.
 
-开启服务（已开启的其他无障碍服务会保留）：
+Turn on the service (accessibility services already on stay on):
 
 ```
 adb shell 'c=com.parallelc.micts/com.parallelc.micts.HomeHoldService; v=$(settings get secure enabled_accessibility_services); case "$v" in *"$c"*) ;; ""|null) settings put secure enabled_accessibility_services "$c" ;; *) settings put secure enabled_accessibility_services "$v:$c" ;; esac; settings put secure accessibility_enabled 1'
 ```
 
-按键导航：长按主屏幕键不再打开“小布识屏”：
+Button navigation: holding Home no longer opens Breeno Touch:
 
 ```
 adb shell settings put secure oplus_home_button_wake_up_ocr_enable 0
 ```
 
-手势导航：长按手势指示条打开“小布识屏”，MiCTS会将其替换：
+Gesture navigation: holding the guide bar opens Breeno Touch, which MiCTS replaces:
 
 ```
 adb shell settings put secure oplus_home_handle_wake_up_ocr_enable 1
 ```
 
-“长按触发圈定即搜”开关本身只能在MiCTS中开启
+The "Circle to Search on hold" switch itself can only be turned on in MiCTS
 
-### 触发出来是Google助理，不是圈定即搜
+### Google assistant appears instead of Circle to Search
 
-Google不是最新版，更新一下
+Ensure that Google is the latest version
 
-### 有时无法成功触发，手动打开Google后才会出现刚才圈定即搜的界面
+### Sometimes it doesn't trigger successfully, and the interface appears only after opening Google
 
-原因应该是墓碑机制导致的，看看手机有没有相关的设置可以把Google加到白名单里，比如电池优化选择无限制等，在模块设置里`系统触发服务`使用`CSHelper`应该没有这个问题
+This is likely due to the tombstone mechanism. Check if your device has related settings and add Google to the whitelist, such as selecting "No restrictions" in battery saver
 
-### 圈定即搜中的“访问”按钮和链接打不开
+This issue should not occur when the `System trigger service` is set to `CSHelper` in the Module Settings
 
-在ColorOS上，默认浏览器为三星浏览器时会出现这种情况。Google会在浏览器标签页中打开网页链接，而三星浏览器从最近任务中被上滑清除后，ColorOS不允许Google启动它，链接便没有任何反应。允许浏览器自启动也无济于事。请将默认浏览器改为其他浏览器，例如Chrome或Vivaldi，或者不要上滑清除三星浏览器。如果浏览器已重新运行，请重新打开圈定即搜
+### "Visit" and links in Circle to Search open nothing
 
-## 贡献翻译
+This happens on ColorOS when Samsung Internet is the default browser. Google opens web links in a browser tab, and once Samsung Internet has been swiped away from recent apps, ColorOS does not let Google start it, so the link silently does nothing. Allowing the browser to auto launch does not help. Choose another default browser, such as Chrome or Vivaldi, or do not swipe Samsung Internet away. If the browser is running again, open Circle to Search anew
 
-你可以通过[Crowdin](https://crowdin.com/project/micts)贡献翻译
+## Translation Contributing
 
-如果你需要贡献一个新的语言，请先提交一个issue
+You can contribute translation through [Crowdin](https://crowdin.com/project/micts)
+
+If you need to contribute a new language, please submit an issue first
 
 ## Star History
 

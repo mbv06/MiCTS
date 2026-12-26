@@ -38,8 +38,9 @@ Trigger Circle to Search on any Android 9–16 device
 ### App Settings
 - Status: Whether the system has set up the assistant service, whether MiCTS may set it up itself, and whether the assistant may access the screen (without it Google refuses Circle to Search). Tap "i" for details; its "Assistant settings" button opens the assistant choice and screen access. A "Fix" button shows up when the service is missing and the permission is granted
 - Circle to Search on hold: Triggers Circle to Search by holding Home (the gesture guide bar with gesture navigation), off by default. Below the switch: a note for the current navigation mode and checks for the accessibility service, auto launch, the guide bar and Breeno Touch. "Fix" switches Breeno Touch itself (with WRITE_SECURE_SETTINGS granted) or opens the right settings screen. See [Circle to Search by holding Home without root](#circle-to-search-by-holding-home-without-root)
-- Default trigger delay: The delay when triggering by launching MiCTS
-- Tile trigger delay: The delay when triggering by the Quick Settings panel tile. It is counted from the moment the shade has closed, so 0 ms is usually enough
+- Default trigger delay: The delay when triggering by launching MiCTS. Best left at 0 ms (the default): Circle to Search then starts before the launcher's opening animation. A short delay can capture that animation
+- Tile trigger delay: The delay when triggering by the Quick Settings panel tile. It is counted from the moment the shade has closed, so 0 ms (the default) is usually enough. Increase it only if the shade still gets captured
+- Async trigger: Can be left off. Tile launches and launches with a delay don't block the screen anyway, and at 0 ms it makes no difference
 
 ### Module Settings
 Need to activate the module in LSPosed

@@ -29,7 +29,7 @@ object AppConfig {
     val DEFAULT_CONFIG = mapOf<String, Any>(
         KEY_LANGUAGE to Language.FollowSystem.ordinal,
         KEY_DEFAULT_DELAY to 0L,
-        KEY_TILE_DELAY to 400L,
+        KEY_TILE_DELAY to 0L,
         KEY_VIBRATE to false,
         KEY_ASYNC_TRIGGER to false,
     )
